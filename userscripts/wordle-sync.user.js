@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Wordle 成绩同步到 LoveApple 首页
 // @namespace    https://loveapple.space/
-// @version      1.2.2
+// @version      1.2.3
 // @description  在 NYT Wordle 点击 Share 时（桌面剪贴板 / 移动端 Web Share），自动把本局成绩同步到 loveapple.space 首页
 // @author       LoveApple14434
 // @match        https://www.nytimes.com/games/wordle/*
@@ -11,8 +11,8 @@
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
 // @connect      loveapple.space
-// @updateURL    https://loveapple.space/wordle-sync.user.js
-// @downloadURL  https://loveapple.space/wordle-sync.user.js
+// @updateURL    https://raw.githubusercontent.com/LoveApple14434/homepage/main/userscripts/wordle-sync.user.js
+// @downloadURL  https://raw.githubusercontent.com/LoveApple14434/homepage/main/userscripts/wordle-sync.user.js
 // @noframes
 // ==/UserScript==
 
