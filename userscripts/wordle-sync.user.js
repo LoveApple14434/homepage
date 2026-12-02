@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Wordle 成绩同步到 LoveApple 首页
 // @namespace    https://loveapple.space/
-// @version      1.1.0
+// @version      1.2.0
 // @description  在 NYT Wordle 点击 Share 时（桌面剪贴板 / 移动端 Web Share），自动把本局成绩同步到 loveapple.space 首页
 // @author       LoveApple14434
 // @match        https://www.nytimes.com/games/wordle/*
@@ -187,14 +187,46 @@
     return "Basic " + btoa(binary);
   }
 
-  function gmRequest(options) {
+  function describeGmError(resp) {
+    if (!resp) return "";
+    const bits = [];
+    if (resp.status) bits.push("status=" + resp.status);
+    if (resp.statusText) bits.push(resp.statusText);
+    if (resp.error) bits.push(String(resp.error));
+    if (resp.readyState !== undefined && resp.readyState !== 4) bits.push("readyState=" + resp.readyState);
+    return bits.length ? "（" + bits.join(" / ") + "）" : "";
+  }
+
+  function gmRequestOnce(options) {
     return new Promise(function (resolve, reject) {
       GM_xmlhttpRequest(Object.assign({ timeout: 20000 }, options, {
         onload: resolve,
-        onerror: function () { reject(new Error("网络请求失败")); },
+        onerror: function (resp) { reject(new Error("网络请求失败" + describeGmError(resp))); },
         ontimeout: function () { reject(new Error("网络请求超时")); },
         onabort: function () { reject(new Error("网络请求已取消")); }
       }));
+    });
+  }
+
+  /* 幂等重试：PUT 是整份覆盖，重发安全 */
+  function gmRequest(options, retries) {
+    const max = retries == null ? 2 : retries;
+    let attempt = 0;
+
+    return new Promise(function (resolve, reject) {
+      const run = function () {
+        gmRequestOnce(options).then(resolve, function (error) {
+          attempt += 1;
+          if (attempt <= max) {
+            setTimeout(run, 700 * attempt);
+            return;
+          }
+          reject(new Error(
+            error.message + "（" + String(options.method || "GET") + " " + options.url + "，已重试 " + max + " 次）"
+          ));
+        });
+      };
+      run();
     });
   }
 
