@@ -730,14 +730,29 @@ mark {
 }
 
 .wordle-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: minmax(104px, 0.85fr) minmax(0, 1fr) minmax(140px, 1.05fr);
+  gap: 14px;
+  align-items: start;
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px dashed var(--card-border);
+}
+
+.wordle-col {
+  min-width: 0;
+}
+
+.wordle-col-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wordle-col-stats {
+  display: flex;
+  flex-direction: column;
 }
 
 .wordle-body[hidden],
@@ -807,11 +822,9 @@ mark {
 }
 
 .wordle-stats {
-  flex: 1 0 100%;
-  order: 3;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--card-border);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .wordle-stats[hidden] {
@@ -820,8 +833,8 @@ mark {
 
 .wordle-stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .wordle-stat {
@@ -926,6 +939,7 @@ mark {
     padding: 15px 16px;
   }
   .wordle-body {
+    grid-template-columns: 1fr;
     gap: 12px;
   }
   .wordle-score {

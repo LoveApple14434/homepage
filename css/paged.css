@@ -449,12 +449,11 @@ body {
 }
 
 .wordle-history {
-  flex: 1 0 100%;
-  order: 2;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-top: 12px;
+  margin-top: 0;
   padding-right: 2px;
   max-height: 200px;
   overflow-x: hidden;
