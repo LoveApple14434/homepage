@@ -330,29 +330,35 @@
     if (els.dist) {
       els.dist.replaceChildren();
       const dist = stats.distribution || [];
-      let max = 1;
+      const columns = [];
       for (let n = 1; n <= 6; n++) {
-        if ((dist[n] || 0) > max) max = dist[n];
+        columns.push({ label: String(n), count: dist[n] || 0, failed: false });
       }
-      for (let n = 1; n <= 6; n++) {
-        const count = dist[n] || 0;
+      columns.push({ label: "X", count: stats.failed || 0, failed: true });
+
+      let max = 1;
+      columns.forEach(function (item) {
+        if (item.count > max) max = item.count;
+      });
+
+      columns.forEach(function (item) {
         const col = document.createElement("div");
-        col.className = "wordle-dist-col";
+        col.className = "wordle-dist-col" + (item.failed ? " is-failed" : "");
         const num = document.createElement("span");
         num.className = "wordle-dist-count";
-        num.textContent = count ? String(count) : "";
+        num.textContent = item.count ? String(item.count) : "";
         const bar = document.createElement("span");
         bar.className = "wordle-dist-bar";
-        bar.style.height = (count ? Math.max(3, Math.round((count / max) * 28)) : 2) + "px";
+        bar.style.height = (item.count ? Math.max(3, Math.round((item.count / max) * 28)) : 2) + "px";
         const label = document.createElement("span");
         label.className = "wordle-dist-label";
-        label.textContent = String(n);
+        label.textContent = item.label;
         col.appendChild(num);
         col.appendChild(bar);
         col.appendChild(label);
-        col.setAttribute("aria-label", n + " · " + count);
+        col.setAttribute("aria-label", item.label + " · " + item.count);
         els.dist.appendChild(col);
-      }
+      });
     }
   }
 

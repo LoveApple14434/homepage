@@ -866,7 +866,7 @@ mark {
 
 .wordle-dist {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
   align-items: end;
   margin-top: 10px;
@@ -903,6 +903,16 @@ mark {
   font-size: 0.62rem;
   opacity: 0.7;
   line-height: 1;
+}
+
+.wordle-dist-col.is-failed .wordle-dist-bar {
+  background: #b3556a;
+  opacity: 0.8;
+}
+
+.wordle-dist-col.is-failed .wordle-dist-label {
+  color: #b3556a;
+  opacity: 0.9;
 }
 
 @media (max-width: 520px) {
