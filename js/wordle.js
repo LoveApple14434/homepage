@@ -291,7 +291,7 @@
       els.history.appendChild(btn);
     }
 
-    els.history.scrollLeft = els.history.scrollWidth;
+    els.history.scrollTop = els.history.scrollHeight;
   }
 
   function renderStats(stats) {
