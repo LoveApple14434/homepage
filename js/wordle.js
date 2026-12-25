@@ -19,6 +19,7 @@
   let loadState = "loading";
   let selectedPuzzle = null;
   let loading = false;
+  let historyScrolledOnce = false;
 
   function pad2(n) {
     return String(n).padStart(2, "0");
@@ -248,6 +249,7 @@
 
   function renderHistory(cfg, maps, current) {
     if (!els.history) return;
+    const prevScroll = els.history.scrollTop;
     els.history.replaceChildren();
     if (!maps.latest) return;
 
@@ -291,7 +293,12 @@
       els.history.appendChild(btn);
     }
 
-    els.history.scrollTop = els.history.scrollHeight;
+    if (!historyScrolledOnce) {
+      els.history.scrollTop = els.history.scrollHeight;
+      historyScrolledOnce = true;
+    } else {
+      els.history.scrollTop = prevScroll;
+    }
   }
 
   function renderStats(stats) {
