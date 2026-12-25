@@ -87,7 +87,12 @@ window.__I18N__["ja"]={translation:{
     "gray": "不正解",
     "history": "成績履歴",
     "lost": "記録紛失",
-    "noRecord": "記録なし"
+    "noRecord": "記録なし",
+    "distribution": "予想回数分布",
+    "statPlayed": "記録数",
+    "statWinRate": "クリア率",
+    "statAvg": "平均回数",
+    "statBest": "最長連続"
   },
   "friends": {
     "title": "🎈 友達",

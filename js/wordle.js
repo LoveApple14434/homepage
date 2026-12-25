@@ -141,6 +141,50 @@
     return streak;
   }
 
+  function calcStats(list, lostDays) {
+    if (!Array.isArray(list) || !list.length) return null;
+    const maps = buildMaps(list, lostDays);
+    if (!maps.latest) return null;
+
+    const distribution = [0, 0, 0, 0, 0, 0, 0];
+    let solved = 0;
+    let failed = 0;
+    let totalGuesses = 0;
+    list.forEach(function (item) {
+      if (item.score === null) {
+        failed += 1;
+      } else {
+        solved += 1;
+        totalGuesses += item.score;
+        distribution[item.score] += 1;
+      }
+    });
+
+    let best = 0;
+    let current = 0;
+    for (let p = 1; p <= maps.latest; p++) {
+      const day = dayOf(p, maps);
+      const passed = day.lost || Boolean(day.result && day.result.score !== null);
+      if (passed) {
+        current += 1;
+        if (current > best) best = current;
+      } else {
+        current = 0;
+      }
+    }
+
+    const played = solved + failed;
+    return {
+      played: played,
+      solved: solved,
+      failed: failed,
+      winRate: played ? Math.round((solved / played) * 100) : 0,
+      avgGuesses: solved ? totalGuesses / solved : 0,
+      bestStreak: best,
+      distribution: distribution
+    };
+  }
+
   function getConfig() {
     const raw = (typeof window !== "undefined" && window.SITE_CONFIG && window.SITE_CONFIG.wordle) || {};
     const minutes = Number(raw.refreshMinutes);
@@ -195,6 +239,11 @@
     els.streak.textContent = "";
     els.streak.hidden = true;
     els.grid.replaceChildren();
+    if (els.stats) {
+      els.stats.hidden = true;
+      if (els.statGrid) els.statGrid.replaceChildren();
+      if (els.dist) els.dist.replaceChildren();
+    }
   }
 
   function renderHistory(cfg, maps, current) {
@@ -243,6 +292,68 @@
     }
 
     els.history.scrollLeft = els.history.scrollWidth;
+  }
+
+  function renderStats(stats) {
+    if (!els || !els.stats) return;
+    if (!stats) {
+      els.stats.hidden = true;
+      if (els.statGrid) els.statGrid.replaceChildren();
+      if (els.dist) els.dist.replaceChildren();
+      return;
+    }
+    els.stats.hidden = false;
+
+    if (els.statGrid) {
+      els.statGrid.replaceChildren();
+      const items = [
+        { value: String(stats.played), label: I18N.t("wordle.statPlayed") },
+        { value: stats.winRate + "%", label: I18N.t("wordle.statWinRate") },
+        { value: stats.avgGuesses ? stats.avgGuesses.toFixed(1) : "—", label: I18N.t("wordle.statAvg") },
+        { value: String(stats.bestStreak), label: I18N.t("wordle.statBest") }
+      ];
+      items.forEach(function (item) {
+        const box = document.createElement("div");
+        box.className = "wordle-stat";
+        const value = document.createElement("span");
+        value.className = "wordle-stat-value";
+        value.textContent = item.value;
+        const label = document.createElement("span");
+        label.className = "wordle-stat-label";
+        label.textContent = item.label;
+        box.appendChild(value);
+        box.appendChild(label);
+        els.statGrid.appendChild(box);
+      });
+    }
+
+    if (els.dist) {
+      els.dist.replaceChildren();
+      const dist = stats.distribution || [];
+      let max = 1;
+      for (let n = 1; n <= 6; n++) {
+        if ((dist[n] || 0) > max) max = dist[n];
+      }
+      for (let n = 1; n <= 6; n++) {
+        const count = dist[n] || 0;
+        const col = document.createElement("div");
+        col.className = "wordle-dist-col";
+        const num = document.createElement("span");
+        num.className = "wordle-dist-count";
+        num.textContent = count ? String(count) : "";
+        const bar = document.createElement("span");
+        bar.className = "wordle-dist-bar";
+        bar.style.height = (count ? Math.max(3, Math.round((count / max) * 28)) : 2) + "px";
+        const label = document.createElement("span");
+        label.className = "wordle-dist-label";
+        label.textContent = String(n);
+        col.appendChild(num);
+        col.appendChild(bar);
+        col.appendChild(label);
+        col.setAttribute("aria-label", n + " · " + count);
+        els.dist.appendChild(col);
+      }
+    }
   }
 
   function render() {
@@ -302,6 +413,7 @@
     els.streak.textContent = showStreak ? I18N.t("wordle.streak", { n: streak }) : "";
 
     renderHistory(cfg, maps, puzzle);
+    renderStats(calcStats(results, cfg.lostDays));
   }
 
   async function loadResults() {
@@ -370,7 +482,10 @@
       grid: document.getElementById("wordle-grid"),
       score: document.getElementById("wordle-score"),
       streak: document.getElementById("wordle-streak"),
-      history: document.getElementById("wordle-history")
+      history: document.getElementById("wordle-history"),
+      stats: document.getElementById("wordle-stats"),
+      statGrid: document.getElementById("wordle-stat-grid"),
+      dist: document.getElementById("wordle-dist")
     };
 
     if (els.history) {
@@ -395,6 +510,7 @@
       normalizeResult: normalizeResult,
       sanitizeResults: sanitizeResults,
       calcStreak: calcStreak,
+      calcStats: calcStats,
       dateFromPuzzle: dateFromPuzzle
     };
   }

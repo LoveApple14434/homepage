@@ -87,7 +87,12 @@ window.__I18N__["en"]={translation:{
     "gray": "absent",
     "history": "Score history",
     "lost": "Score lost",
-    "noRecord": "No record"
+    "noRecord": "No record",
+    "distribution": "Guess distribution",
+    "statPlayed": "Played",
+    "statWinRate": "Win rate",
+    "statAvg": "Avg guesses",
+    "statBest": "Best streak"
   },
   "friends": {
     "title": "🎈 Friends",

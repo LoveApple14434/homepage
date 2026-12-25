@@ -805,6 +805,96 @@ mark {
   color: var(--primary-deep);
 }
 
+.wordle-stats {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--card-border);
+}
+
+.wordle-stats[hidden] {
+  display: none;
+}
+
+.wordle-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wordle-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  min-width: 0;
+}
+
+.wordle-stat-value {
+  color: var(--primary-deep);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.wordle-stat-label {
+  color: var(--text-soft);
+  font-size: 0.62rem;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wordle-dist {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  margin-top: 10px;
+}
+
+.wordle-dist-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wordle-dist-count {
+  color: var(--text-soft);
+  font-size: 0.6rem;
+  line-height: 1;
+  min-height: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wordle-dist-bar {
+  display: block;
+  width: 100%;
+  max-width: 22px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--primary);
+  opacity: 0.75;
+}
+
+.wordle-dist-label {
+  color: var(--text-soft);
+  font-size: 0.62rem;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+@media (max-width: 520px) {
+  .wordle-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---------- 动画 ---------- */
 @keyframes fadeUp {
   from {

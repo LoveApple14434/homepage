@@ -87,7 +87,12 @@ window.__I18N__["zh-CN"]={translation:{
     "gray": "灰",
     "history": "历史成绩",
     "lost": "成绩遗失",
-    "noRecord": "无记录"
+    "noRecord": "无记录",
+    "distribution": "猜数分布",
+    "statPlayed": "已记录",
+    "statWinRate": "通关率",
+    "statAvg": "平均猜数",
+    "statBest": "最长连胜"
   },
   "friends": {
     "title": "🎈 友達",
